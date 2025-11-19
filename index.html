@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XML y su Uso - Resumen</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      background: #fff;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>XML y su Uso</h1>
+
+    <p><strong>XML (eXtensible Markup Language)</strong> es un lenguaje de marcado para representar datos estructurados en texto plano. Permite definir tus propias etiquetas para describir la información; está pensado para almacenar y transportar datos de forma legible por humanos y máquinas.</p>
+
+    <h2>Características Clave</h2>
+    <ul>
+      <li>Estructura jerárquica (árbol) con un único elemento raíz.</li>
+      <li>Etiquetas definidas por el usuario (extensible).</li>
+      <li>Puede validarse con DTD o XSD (esquemas).</li>
+      <li>Muy soportado por bibliotecas y herramientas en todos los lenguajes.</li>
+      <li>Legible pero verboso.</li>
+    </ul>
+
+    <h2>Usos Principales</h2>
+    <ul>
+      <li>Intercambio de datos entre sistemas (B2B, EDI).</li>
+      <li>Servicios web basados en SOAP y WSDL.</li>
+      <li>Archivos de configuración (web.xml, app.config).</li>
+      <li>Documentos y formatos estandarizados (Office Open XML, SVG, RSS/Atom).</li>
+      <li>Transformaciones y presentaciones (XSLT).</li>
+    </ul>
+
+    <h2>Ventajas / Desventajas</h2>
+    <p><strong>Ventajas:</strong> flexible, autodescriptivo, soporta validación estricta, gran ecosistema.<br>
+    <strong>Desventajas:</strong> verboso, más pesado y lento que JSON; mayor complejidad y posibles vulnerabilidades (XXE) si no se protege.</p>
+
+    <h2>Ejemplo Práctico</h2>
+    <pre><?xml version="1.0" encoding="UTF-8"?>
+<note>
+  <to>María</to>
+  <from>Juan</from>
+  <heading type="reminder">Recordatorio</heading>
+  <body>Compra pan y leche.</body>
+</note>
+    </pre>
+
+    <h2>Explicación del Ejemplo</h2>
+    <ul>
+      <li><code><?xml version="1.0"?></code> — declaración XML.</li>
+      <li><code><note></code> — elemento raíz.</li>
+      <li>Hijos: <code><to></code>, <code><from></code>, <code><heading></code>, <code><body></code>.</li>
+      <li><code>type="reminder"</code> — atributo del elemento <code>heading</code>.</li>
+    </ul>
+
+    <h2>Ejemplo de Validación (XSD)</h2>
+    <pre>
+&lt;?xml version="1.0" encoding="UTF-8"?>
+&lt;xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  &lt;xs:element name="note">
+    &lt;xs:complexType>
+      &lt;xs:sequence>
+        &lt;xs:element name="to" type="xs:string"/>
+        &lt;xs:element name="from" type="xs:string"/>
+        &lt;xs:element name="heading">
+          &lt;xs:complexType>
+            &lt;xs:simpleContent>
+              &lt;xs:extension base="xs:string">
+                &lt;xs:attribute name="type" type="xs:string" use="optional"/>
+              &lt;/xs:extension>
+            &lt;/xs:simpleContent>
+          &lt;/xs:complexType>
+        &lt;/xs:element>
+        &lt;xs:element name="body" type="xs:string"/>
+      &lt;/xs:sequence>
+    &lt;/xs:complexType>
+  &lt;/xs:element>
+&lt;/xs:schema>
+    </pre>
+
+    <h2>Ejemplo de Lectura en JavaScript</h2> en JavaScript</h2>
+    <pre>
+const xmlString = `... (el XML anterior) ...`;
+const parser = new DOMParser();
+const doc = parser.parseFromString(xmlString, "application/xml");
+const to = doc.querySelector("to").textContent; // "María"
+    </pre>
+
+    <h2>Recomendaciones de Uso</h2>
+    <ul>
+      <li>Usa XML cuando necesites validación estricta o interoperabilidad empresarial.</li>
+      <li>Para APIs modernas, JSON suele ser más ligero.</li>
+      <li>Desactiva funciones peligrosas del parser para prevenir vulnerabilidades XXE.</li>
+    </ul>
+
+  </div>
+</body>
+</html>
